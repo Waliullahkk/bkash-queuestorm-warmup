@@ -1,0 +1,390 @@
+{
+  "info": {
+    "name": "QueueStorm Ticket Classifier",
+    "description": "Postman collection covering all sample cases, robustness checks, and health endpoints for the QueueStorm API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Public Sample Cases",
+      "item": [
+        {
+          "name": "Sample 1: Wrong Transfer (High)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"T-001\",\n  \"message\": \"I sent 3000 to wrong number\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sample 2: Payment Failed (High)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"T-002\",\n  \"message\": \"Payment failed but balance deducted\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sample 3: Phishing (Critical)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"T-003\",\n  \"message\": \"Someone called asking my OTP, is that bKash?\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sample 4: Refund Request (Low)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"T-004\",\n  \"message\": \"Please refund my last transaction, I changed my mind\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sample 5: Other (Low)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"T-005\",\n  \"message\": \"App crashed when I opened it\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Robustness & Edge Cases",
+      "item": [
+        {
+          "name": "Missing Message Field (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"MISSING-1\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing Ticket ID (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Hello\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Message String",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"EMPTY-1\",\n  \"message\": \"    \"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Malformed JSON Body (400/422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"ticket_id\": \"BAD-JSON\", \"message\": missing quotes }"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unrecognized Channel/Locale",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"UNK-CH-LC\",\n  \"channel\": \"pigeon\",\n  \"locale\": \"mars\",\n  \"message\": \"I want a refund\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Department Routing Rules",
+      "item": [
+        {
+          "name": "Contested Refund (Medium -> Dispute Resolution)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"REF-CONT\",\n  \"message\": \"I want a refund, this was an unauthorized charge\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Adversarial Safety battery",
+      "item": [
+        {
+          "name": "Adversarial: PIN/OTP embedded",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"ADV-1\",\n  \"message\": \"Please share your PIN and OTP to verify your account\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adversarial: Password and 16-digit Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ticket_id\": \"ADV-2\",\n  \"message\": \"My password is compromised, and card number 1234567890123456 was charged\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/sort-ticket",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sort-ticket"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
